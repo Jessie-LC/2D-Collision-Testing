@@ -24,7 +24,7 @@ void IntegrateVelocity(ComputeInput input) {
     object_t object = objects[particleID];
 
     object.velocity = object.velocity + object.acceleration * 0.5f * ap.timing.lastFrameTime;
-    object.velocity *= exp(-ap.timing.lastFrameTime / sqrt(1.0f / length(object.velocity + 1.0f)));
+    object.velocity *= exp(-ap.timing.lastFrameTime / sqrt(1.0f / length(object.velocity + 1e-3f)));
 
     objects[particleID] = object;
 }

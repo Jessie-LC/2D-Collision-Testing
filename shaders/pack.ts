@@ -37,8 +37,8 @@ const renderBufferSize = 8 * renderBufferWidth * renderBufferHeight;
 export function configurePipeline(pipeline: PipelineConfig): void {
     const mainTexture = pipeline.createTexture('mainTexture')
                         .format(Format.RGBA16F)
-                        .width(renderBufferWidth)
-                        .height(renderBufferHeight)
+                        .width(screenWidth)
+                        .height(screenHeight)
                         .mipmap(false)
                         .build();
 

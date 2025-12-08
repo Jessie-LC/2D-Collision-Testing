@@ -1,6 +1,7 @@
 import aperture;
 import include.objects.buffer;
 import include.objects.constants;
+import include.objects.aabb;
 
 extern static const int PARTICLE_COUNT;
 extern static const int PARTICLE_GROUP_SIZE;
@@ -36,6 +37,8 @@ void IntegratePosition(ComputeInput input) {
     tmpPosition = tmpPosition - boundSize / 2.0f;
     object.position = tmpPosition;
 
+    aabb_t objectAABB;
+    objectAABB.Initialize(object.size, object.position);
     for(int32_t i = 0; i < PARTICLE_COUNT; ++i) {
         if (i == particleID) {
             continue;
@@ -47,32 +50,19 @@ void IntegratePosition(ComputeInput input) {
             continue;
         }
 
-        float32_t leftA   = object.position.x - float32_t(object.size.x / 2);
-        float32_t rightA  = object.position.x + float32_t(object.size.x / 2);
-        float32_t topA    = object.position.y + float32_t(object.size.y / 2);
-        float32_t bottomA = object.position.y - float32_t(object.size.y / 2);
+        aabb_t foundAABB;
+        foundAABB.Initialize(found.size, found.position);
 
-        float32_t leftB   = found.position.x - float32_t(found.size.x / 2);
-        float32_t rightB  = found.position.x + float32_t(found.size.x / 2);
-        float32_t topB    = found.position.y + float32_t(found.size.y / 2);
-        float32_t bottomB = found.position.y - float32_t(found.size.y / 2);
+        bool collision = objectAABB.CheckAndResolveCollisionWithAABB(foundAABB);
 
-        float2 overlap = float2(
-            max(0.0f, min(rightA, rightB) - max(leftA, leftB)),
-            max(0.0f, min(topA, topB) - max(bottomA, bottomB))
-        );
-
-        bool overlapX = (leftA < rightB) && (rightA > leftB);
-        bool overlapY = (bottomA < topB) && (topA > bottomB);
-
-        if (!(overlapX && overlapY)) {
+        if (!collision) {
             continue;
         }
 
-        if (overlap.x < overlap.y) {
-            object.position.x += (sign(object.velocity.x) < 0.0f ? 1.0f : -1.0f) * overlap.x;
+        if (abs(objectAABB.overlap.x) < abs(objectAABB.overlap.y)) {
+            object.position.x += objectAABB.overlap.x;
         } else {
-            object.position.y += (sign(object.velocity.y) < 0.0f ? 1.0f : -1.0f) * overlap.y;
+            object.position.y += objectAABB.overlap.y;
         }
     }
 

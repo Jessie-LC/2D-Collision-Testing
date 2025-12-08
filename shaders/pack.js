@@ -54,7 +54,7 @@ var renderBufferWidth = 256;
 var renderBufferHeight = 256;
 var renderBufferSize = 8 * renderBufferWidth * renderBufferHeight;
 function configurePipeline(pipeline) {
-  const mainTexture = pipeline.createTexture("mainTexture").format(Format.RGBA16F).width(renderBufferWidth).height(renderBufferHeight).mipmap(false).build();
+  const mainTexture = pipeline.createTexture("mainTexture").format(Format.RGBA16F).width(screenWidth).height(screenHeight).mipmap(false).build();
   const globalDefines = pipeline.createExportList().addInt("PARTICLE_COUNT", particleCount).addInt("PARTICLE_GROUP_SIZE", particleGroupSize).addInt("RENDER_WIDTH", renderBufferWidth).addInt("RENDER_HEIGHT", renderBufferHeight).build();
   pipeline.setGlobalExport(globalDefines);
   InputBuffer = pipeline.createStreamingBuffer("input", 16);

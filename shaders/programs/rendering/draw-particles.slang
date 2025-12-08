@@ -97,8 +97,8 @@ float32_t Bayer(in float2 coord) {
 void DrawCircle(in object_t object) {
     int2 objectPixelPosition = int2(((object.position + boundSize / 2.0f) / boundSize) * float2(RENDER_WIDTH, RENDER_HEIGHT));
     int2 rasterSize = int2(
-        (float32_t(object.size.x) / boundSize.x) * RENDER_WIDTH,
-        (float32_t(object.size.y) / boundSize.y) * RENDER_HEIGHT
+        ((float32_t(RENDER_HEIGHT) / float32_t(RENDER_WIDTH)) * float32_t(object.size.x) / boundSize.x) * RENDER_WIDTH,
+        ((float32_t(RENDER_WIDTH) / float32_t(RENDER_HEIGHT)) * float32_t(object.size.y) / boundSize.y) * RENDER_HEIGHT
     );
 
     for(int32_t x = -rasterSize.x / 2; x < rasterSize.x / 2; ++x) {
