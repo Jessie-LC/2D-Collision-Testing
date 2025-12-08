@@ -50,8 +50,8 @@ var particleGroupSize = 1;
 var particleGroupCount = 4;
 var particleCount = particleGroupSize * particleGroupCount;
 var particleBufferSize = 84 * particleCount;
-var renderBufferWidth = 512;
-var renderBufferHeight = 512;
+var renderBufferWidth = 256;
+var renderBufferHeight = 256;
 var renderBufferSize = 8 * renderBufferWidth * renderBufferHeight;
 function configurePipeline(pipeline) {
   const mainTexture = pipeline.createTexture("mainTexture").format(Format.RGBA16F).width(renderBufferWidth).height(renderBufferHeight).mipmap(false).build();

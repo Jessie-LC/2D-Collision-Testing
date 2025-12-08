@@ -49,38 +49,30 @@ void IntegratePosition(ComputeInput input) {
 
         float32_t leftA   = object.position.x - float32_t(object.size.x / 2);
         float32_t rightA  = object.position.x + float32_t(object.size.x / 2);
-        float32_t topA    = object.position.y - float32_t(object.size.y / 2);
-        float32_t bottomA = object.position.y + float32_t(object.size.y / 2);
+        float32_t topA    = object.position.y + float32_t(object.size.y / 2);
+        float32_t bottomA = object.position.y - float32_t(object.size.y / 2);
 
         float32_t leftB   = found.position.x - float32_t(found.size.x / 2);
         float32_t rightB  = found.position.x + float32_t(found.size.x / 2);
-        float32_t topB    = found.position.y - float32_t(found.size.y / 2);
-        float32_t bottomB = found.position.y + float32_t(found.size.y / 2);
+        float32_t topB    = found.position.y + float32_t(found.size.y / 2);
+        float32_t bottomB = found.position.y - float32_t(found.size.y / 2);
 
         float2 overlap = float2(
             max(0.0f, min(rightA, rightB) - max(leftA, leftB)),
-            max(0.0f, min(bottomA, bottomB) - max(topA, topB))
+            max(0.0f, min(topA, topB) - max(bottomA, bottomB))
         );
 
         bool overlapX = (leftA < rightB) && (rightA > leftB);
         bool overlapY = (bottomA < topB) && (topA > bottomB);
 
-        if ((overlapX && overlapY)) {
+        if (!(overlapX && overlapY)) {
             continue;
         }
 
         if (overlap.x < overlap.y) {
-            if (object.velocity.x <= 0.0f) {
-                object.position.x += overlap.x;
-            } else {
-                object.position.x += -overlap.x;
-            }
+            object.position.x += (sign(object.velocity.x) < 0.0f ? 1.0f : -1.0f) * overlap.x;
         } else {
-            if (object.velocity.y <= 0.0f) {
-                object.position.y += overlap.y;
-            } else {
-                object.position.y += -overlap.y;
-            }
+            object.position.y += (sign(object.velocity.y) < 0.0f ? 1.0f : -1.0f) * overlap.y;
         }
     }
 

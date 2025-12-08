@@ -30,8 +30,8 @@ const particleGroupCount = 4;
 const particleCount = particleGroupSize * particleGroupCount;
 const particleBufferSize = 84 * particleCount;
 
-const renderBufferWidth = 512;
-const renderBufferHeight = 512;
+const renderBufferWidth = 256;
+const renderBufferHeight = 256;
 const renderBufferSize = 8 * renderBufferWidth * renderBufferHeight;
 
 export function configurePipeline(pipeline: PipelineConfig): void {

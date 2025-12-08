@@ -101,8 +101,8 @@ void DrawCircle(in object_t object) {
         (float32_t(object.size.y) / boundSize.y) * RENDER_HEIGHT
     );
 
-    for(int32_t x = -rasterSize.x / 2; x <= rasterSize.x / 2; ++x) {
-        for(int32_t y = -rasterSize.y / 2; y <= rasterSize.y / 2; ++y) {
+    for(int32_t x = -rasterSize.x / 2; x < rasterSize.x / 2; ++x) {
+        for(int32_t y = -rasterSize.y / 2; y < rasterSize.y / 2; ++y) {
             int2 pixelCoordinate = (objectPixelPosition + int2(x, y)) % int2(RENDER_WIDTH, RENDER_HEIGHT);
             float32_t dither = Bayer(float2(pixelCoordinate.x, pixelCoordinate.y));
 
